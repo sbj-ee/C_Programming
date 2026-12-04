@@ -174,7 +174,7 @@ static void section_bsearch(void) {
  * Section 4: Generic dynamic array (GenVec)
  *
  * A single implementation that works for any element type,
- * parameterised only by element_size at construction time.
+ * parameterized only by element_size at construction time.
  * ────────────────────────────────────────────────────────── */
 
 typedef struct {

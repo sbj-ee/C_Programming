@@ -84,7 +84,7 @@ static uint32_t next_power_of_two(uint32_t x) {
    STRUCT BITFIELDS
    Bitfields pack multiple values into one integer.
    The compiler controls the exact layout, so they are not portable
-   across compilers/platforms for serialisation — but are useful for
+   across compilers/platforms for serialization — but are useful for
    in-memory flags and hardware register models.
 
    ISO C only guarantees bit-fields of type _Bool, signed int and
@@ -184,9 +184,9 @@ int main(void) {
 
     /* --- Struct bitfields --- */
     printf("\n=== Struct bitfields ===\n");
-    RGB565 colour = { .red = 31, .green = 63, .blue = 31 };   /* white */
+    RGB565 color = { .red = 31, .green = 63, .blue = 31 };   /* white */
     printf("RGB565 white: r=%u g=%u b=%u  sizeof=%zu\n",
-           colour.red, colour.green, colour.blue, sizeof(colour));
+           color.red, color.green, color.blue, sizeof(color));
 
     FileAttribs fa = { .is_directory = 0, .is_readable = 1,
                        .is_writable  = 1, .is_hidden   = 0 };

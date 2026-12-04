@@ -17,10 +17,10 @@ variable-length data.
 ```c
 #include <stdlib.h>
 
-// Allocate n bytes — contents are uninitialised
+// Allocate n bytes — contents are uninitialized
 void *malloc(size_t n);
 
-// Allocate count×size bytes, zero-initialised
+// Allocate count×size bytes, zero-initialized
 void *calloc(size_t count, size_t size);
 
 // Resize an existing allocation — may move it
@@ -113,7 +113,7 @@ done:
 | Use after free | Read/write freed memory | Valgrind, ASan |
 | Double free | `free` same pointer twice | Valgrind, ASan |
 | Memory leak | Allocation never freed | Valgrind |
-| Uninitialised read | Use `malloc`'d memory before writing | Valgrind |
+| Uninitialized read | Use `malloc`'d memory before writing | Valgrind |
 | Stack overflow | Deep recursion or large stack array | Crash (no stack guard) |
 
 ## Valgrind

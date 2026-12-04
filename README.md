@@ -72,7 +72,7 @@ make clean
 | 12 | Enums & Unions | `enum`, bit-flag enums, `union`, tagged unions, variant types |
 | 13 | Bit Manipulation | operators, set/clear/toggle/test, popcount, bitfields, packing |
 | 14 | Preprocessor | object/function-like macros, `#`, `##`, variadic, `#ifdef`, include guards |
-| 15 | Binary Search Tree | insert, search, delete (3 cases), traversals, height, visualisation |
+| 15 | Binary Search Tree | insert, search, delete (3 cases), traversals, height, visualization |
 | 16 | Stack & Queue | LIFO/FIFO, linked-list implementation, bracket balancing, BFS |
 | 17 | Sorting | bubble, insertion, selection, merge, quicksort, stdlib qsort, benchmarks |
 | 18 | Hash Table | djb2 hash, separate chaining, put/get/delete, rehash, word frequency |
@@ -245,7 +245,7 @@ valgrind --leak-check=full \
 |------|--------|
 | `--leak-check=full` | Report every individual leaked block |
 | `--show-leak-kinds=all` | Include indirect and possible leaks, not just definite |
-| `--track-origins=yes` | Show where uninitialised values were allocated (slower) |
+| `--track-origins=yes` | Show where uninitialized values were allocated (slower) |
 | `--error-exitcode=N` | Exit with code N if any errors found (useful in scripts) |
 | `--suppressions=file` | Suppress known false positives (see below) |
 | `--gen-suppressions=all` | Print suppression entries for every error found |
@@ -303,10 +303,10 @@ free(p);
 *p = 1;        /* invalid write — block already freed */
 ```
 
-**Uninitialised value**
+**Uninitialized value**
 ```c
 int x;
-if (x > 0) {}  /* conditional jump on uninitialised value */
+if (x > 0) {}  /* conditional jump on uninitialized value */
 ```
 Add `--track-origins=yes` to see where `x` was allocated.
 
@@ -386,7 +386,7 @@ gcc -Wall -Wextra -std=c11 -g \
 | Speed overhead | ~20–50× | ~2× |
 | Requires recompile | No | Yes |
 | Leak detection | Yes | Yes (with `LSAN_OPTIONS=detect_leaks=1`) |
-| Uninitialised reads | Yes | Partial (use `-fsanitize=memory` / MSan) |
+| Uninitialized reads | Yes | Partial (use `-fsanitize=memory` / MSan) |
 | Use after free | Yes | Yes |
 | Works on existing binary | Yes | No |
 
@@ -653,12 +653,12 @@ Each line shows: `address  type  name`
 | Letter | Meaning |
 |--------|---------|
 | `T` / `t` | Code (`.text` section) — a function |
-| `D` / `d` | Initialised data (`.data`) — a non-zero global |
-| `B` / `b` | Uninitialised data (`.bss`) — a zero-initialised global |
+| `D` / `d` | Initialized data (`.data`) — a non-zero global |
+| `B` / `b` | Uninitialized data (`.bss`) — a zero-initialized global |
 | `R` / `r` | Read-only data (`.rodata`) — a string literal or `const` global |
 | `U` | Undefined — referenced but defined elsewhere (in a library) |
 | `W` | Weak symbol — overridable by a strong definition |
-| `C` | Common — uninitialised global not yet allocated |
+| `C` | Common — uninitialized global not yet allocated |
 
 **Example — find where a function is defined:**
 
@@ -764,8 +764,8 @@ size myprog
 | Section | Contains |
 |---------|---------|
 | `text` | Machine code (compiled functions) |
-| `data` | Initialised global and static variables |
-| `bss` | Zero-initialised globals (no space in file, allocated at load) |
+| `data` | Initialized global and static variables |
+| `bss` | Zero-initialized globals (no space in file, allocated at load) |
 
 ### strings — find human-readable text
 

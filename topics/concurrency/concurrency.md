@@ -52,10 +52,10 @@ free(res);
 ## Mutex — mutual exclusion
 
 ```c
-// Static initialisation
+// Static initialization
 pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 
-// Dynamic initialisation (for heap-allocated mutex)
+// Dynamic initialization (for heap-allocated mutex)
 pthread_mutex_t mu;
 pthread_mutex_init(&mu, NULL);
 pthread_mutex_destroy(&mu);   // call when done
@@ -175,7 +175,7 @@ while (!g_stop) { do_work(); }
 
 | Pitfall | Consequence | Fix |
 |---------|-------------|-----|
-| Accessing shared data without a mutex | Data race → UB (Undefined Behaviour) | Protect every access |
+| Accessing shared data without a mutex | Data race → UB (Undefined Behavior) | Protect every access |
 | Using `if` instead of `while` for cond_wait | Spurious wakeup breaks invariant | Always use `while` |
 | Passing stack address as thread arg | Dangling pointer | Heap-allocate args |
 | Not joining a joinable thread | Resource leak (zombie thread) | `pthread_join` or detach |

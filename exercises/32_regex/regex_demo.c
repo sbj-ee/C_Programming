@@ -40,7 +40,7 @@ static void print_match(const char *src, const regmatch_t *pmatch, int idx) {
 static void section1_concepts(void) {
     puts("═══ 1. POSIX Regex Concepts ════\n");
 
-    puts("  Two flavours:");
+    puts("  Two flavors:");
     puts("    BRE (Basic):    default; ( ) { } + ? | must be escaped: \\( \\)");
     puts("    ERE (Extended): REG_EXTENDED flag; (, ), +, ?, | are metacharacters\n");
 

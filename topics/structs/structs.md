@@ -36,20 +36,20 @@ Point *pp = &p;
 pp->x;     // arrow: shorthand for (*pp).x — prefer this
 ```
 
-## Initialisation
+## Initialization
 
 ```c
 // Positional (order matters)
 Point p1 = {1.0, 2.0};
 
-// Designated initialiser (C99+) — order-independent, clear intent
+// Designated initializer (C99+) — order-independent, clear intent
 Point p2 = { .x = 1.0, .y = 2.0 };
 
-// Partial — unspecified fields are zero-initialised
+// Partial — unspecified fields are zero-initialized
 typedef struct { int a, b, c; } Triple;
 Triple t = { .b = 5 };   // a=0, b=5, c=0
 
-// Zero-initialise everything
+// Zero-initialize everything
 Triple z = {0};
 
 // Compound literal — anonymous temporary struct
@@ -157,7 +157,7 @@ typedef struct { char a; int b; char c; } Gapped;
 
 printf("%zu\n", offsetof(Gapped, b));   // 4
 
-// Reorder to minimise padding: largest fields first
+// Reorder to minimize padding: largest fields first
 typedef struct { int b; char a; char c; } Tight;
 // sizeof(Tight) == 8 on standard ABIs (Application Binary Interface):
 // int(4) + char(1) + char(1) + trailing padding(2) = 8

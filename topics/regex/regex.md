@@ -129,7 +129,7 @@ while (regexec(&re, cursor, 1, &m, eflags) == 0) {
 /* Floating-point number */
 "^-?[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"
 
-/* Hex colour #rrggbb */
+/* Hex color #rrggbb */
 "^#[0-9A-Fa-f]{6}$"
 
 /* Non-empty whitespace-delimited token */

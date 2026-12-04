@@ -66,7 +66,7 @@ void *sym = dlsym(handle, "my_func");
 int (*fn)(int, int);
 memcpy(&fn, &sym, sizeof fn);
 
-/* Also accepted by most compilers but technically UB (Undefined Behaviour —
+/* Also accepted by most compilers but technically UB (Undefined Behavior —
    the standard imposes no requirement on what happens) under strict ISO C */
 fn = (int (*)(int, int))sym;
 ```

@@ -5,7 +5,7 @@
  * This exercise builds the mental model from scratch:
  *
  *   va_list   — opaque object that holds the argument state
- *   va_start  — initialise it, pointing past the last named parameter
+ *   va_start  — initialize it, pointing past the last named parameter
  *   va_arg    — retrieve the next argument as a given type
  *   va_end    — release resources (required before return)
  *   va_copy   — duplicate a va_list so you can traverse twice
@@ -13,7 +13,7 @@
  * The caller decides the types.  The callee must be told what to
  * expect, either through a count, a format string, or a sentinel.
  * There is no runtime type information — reading the wrong type is
- * undefined behaviour.
+ * undefined behavior.
  */
 
 #include <stdio.h>
@@ -130,7 +130,7 @@ static void section_sentinel(void) {
            count_args("a", "b", "c", (const char *)NULL));
 
     /* The sentinel must be cast: NULL may be a plain int 0, and va_arg(ap,
-     * const char *) on an int argument is undefined behaviour (C11 7.16.1.1). */
+     * const char *) on an int argument is undefined behavior (C11 7.16.1.1). */
     print_all("alpha", "beta", "gamma", "delta", (const char *)NULL);
 
     printf("\n");
@@ -280,7 +280,7 @@ static VArg varg_str(const char *s)  { return (VArg){ VTAG_STR,    .v.s = s }; }
 /* _Generic: compile-time type dispatch with no runtime cost.
  * Here it maps a value to a human-readable type-name string.
  * (Using _Generic to call typed constructors like varg_int is
- * blocked by GCC's non-standard behaviour of type-checking all
+ * blocked by GCC's non-standard behavior of type-checking all
  * branches, not just the selected one — so use explicit macros.) */
 #define TYPE_NAME(x) _Generic((x),          \
     int:          "int",                    \

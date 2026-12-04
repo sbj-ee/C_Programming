@@ -88,7 +88,7 @@ valgrind --leak-check=full ./myprog
 
 Valgrind wraps every memory operation and reports:
 - **Invalid reads/writes** — accessing memory out of bounds or after `free`
-- **Uninitialised values** — using a variable before assigning it
+- **Uninitialized values** — using a variable before assigning it
 - **Memory leaks** — heap blocks not freed before exit
 - **Double frees** — calling `free` on the same pointer twice
 
@@ -138,7 +138,7 @@ shortcuts — so you understand what is happening at every pointer dereference.
 
 ### Tier 3 — Program Structure (19–22)
 
-Move from single-file programs to real-world C organisation patterns.
+Move from single-file programs to real-world C organization patterns.
 
 | Exercise | Topic | What changes from the previous |
 |----------|-------|-------------------------------|
@@ -239,14 +239,14 @@ int  y  = *p;    // dereference: read the value at that address
 Exercise 06 covers pointers. Exercise 08 covers heap pointers. Exercise 21
 covers type-erased (`void *`) pointers.
 
-### Undefined behaviour
+### Undefined behavior
 
-C allows the compiler to assume you never trigger undefined behaviour (UB).
+C allows the compiler to assume you never trigger undefined behavior (UB).
 If you do, the compiler may generate any code it likes — the program may crash,
 produce wrong answers, or appear to work. Common sources:
 
 - Accessing memory out of bounds
-- Reading an uninitialised variable
+- Reading an uninitialized variable
 - Signed integer overflow
 - Data races (two threads, one write, no synchronisation)
 - Dereferencing a NULL or freed pointer

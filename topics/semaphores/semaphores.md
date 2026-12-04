@@ -141,10 +141,10 @@ waitpid(pid, NULL, 0);
 | Counting | ✓ | — | — |
 | Cross-process | ✓ (named) | Only with `PTHREAD_PROCESS_SHARED` | Only with shared mutex |
 | Owner must unlock | No | Yes | — |
-| Signalling | ✓ (primary use) | No | ✓ (with mutex) |
+| Signaling | ✓ (primary use) | No | ✓ (with mutex) |
 | Spurious wakeups | No | — | Yes (use `while` loop) |
 
-**Rule of thumb:** use a semaphore for signalling between two threads/processes; use a mutex + condition variable when you need to check a complex predicate.
+**Rule of thumb:** use a semaphore for signaling between two threads/processes; use a mutex + condition variable when you need to check a complex predicate.
 
 ## Common pitfalls
 
