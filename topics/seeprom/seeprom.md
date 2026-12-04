@@ -130,5 +130,35 @@ loss and bit-flip injection).  `pseeview` dumps the image in
 `hexdump -C` form, with page marks, collapsed `0xFF` runs, colour,
 `--diff`, and `--wear`.
 
-See exercise 35 for the implementation, the tests, and the practice
-list.
+See exercise 35 for the implementation and the tests (`make test` in
+`exercises/35_seeprom_config`).
+
+## Practice
+
+1. *Layout audit.* Define a five-field header of your own as Loose,
+   Packed, and Tight forms.  Print `sizeof` / `offsetof` for every
+   field and lock the sizes with `_Static_assert`.  Do not pass a
+   packed member address to a function that expects an aligned
+   `uint32_t *`.  `layout.c` in exercise 35 is a starting point.
+
+2. *CRC-16 swap.* Replace the CRC-32 with CRC-16-CCITT (poly `0x1021`,
+   typical init `0xFFFF`).  Document the parameterisation you chose,
+   update pack/unpack, and add a test vector.  Show with `pseeview`
+   that the CRC field moved and shrank.
+
+3. *Observe wrap, then fix it.* Temporarily change `eeprom_write` so a
+   multi-page payload is issued as one `pseeprom_page_write`.  Use
+   `pseeview --diff` against a correctly split write to show the wrap
+   damage at the start of the page.  Restore the split and add a test
+   that a 16-byte write starting at offset 56 does not touch address 0.
+
+4. *A/B under fault.* Using the existing injector, write a test that
+   power-fails the *second* page of a slot write — not just the first
+   — and still loads the previous slot.  Then confirm a clean retry
+   updates the image.
+
+5. *v3 migration plus a wear ring.* Add a v3 field (a feature-flag
+   word is enough).  Load a v2 image, fill the default, and save as
+   v3.  Then replace the two-slot scheme with a ring of eight slots
+   and use `pseeview --wear` to show that repeated saves walk the ring
+   rather than hammering pages 0 and 4.
