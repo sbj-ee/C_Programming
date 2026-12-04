@@ -27,9 +27,9 @@
    An X-macro list defines every member of an enum once.  A macro X()
    is invoked for each entry, and callers redefine X to extract what
    they need — names, labels, handler table, etc.
-   Adding a new colour requires changing exactly one line.           */
+   Adding a new color requires changing exactly one line.           */
 
-#define COLOUR_LIST \
+#define COLOR_LIST \
     X(RED,   "red",   0xFF0000) \
     X(GREEN, "green", 0x00FF00) \
     X(BLUE,  "blue",  0x0000FF) \
@@ -39,31 +39,31 @@
 /* Generate the enum from the list */
 typedef enum {
 #define X(id, name, hex) id,
-    COLOUR_LIST
+    COLOR_LIST
 #undef X
-    COLOUR_COUNT   /* sentinel: number of colours */
-} Colour;
+    COLOR_COUNT   /* sentinel: number of colors */
+} Color;
 
 /* Generate a name table */
-static const char *colour_name[COLOUR_COUNT] = {
+static const char *color_name[COLOR_COUNT] = {
 #define X(id, name, hex) [id] = name,
-    COLOUR_LIST
+    COLOR_LIST
 #undef X
 };
 
 /* Generate a hex-value table */
-static const unsigned int colour_hex[COLOUR_COUNT] = {
+static const unsigned int color_hex[COLOR_COUNT] = {
 #define X(id, name, hex) [id] = hex,
-    COLOUR_LIST
+    COLOR_LIST
 #undef X
 };
 
 /* Lookup by name — O(n) linear scan, but the table is always in sync */
-Colour colour_from_name(const char *s) {
-    for (Colour c = 0; c < COLOUR_COUNT; c++) {
-        if (strcmp(colour_name[c], s) == 0) return c;
+Color color_from_name(const char *s) {
+    for (Color c = 0; c < COLOR_COUNT; c++) {
+        if (strcmp(color_name[c], s) == 0) return c;
     }
-    return COLOUR_COUNT; /* sentinel = not found */
+    return COLOR_COUNT; /* sentinel = not found */
 }
 
 /* ================================================================
@@ -140,7 +140,7 @@ static const BinaryFn op_fn[OP_COUNT] = {
 };
 
 /* Verifies array SIZE matches OP_COUNT, but does NOT catch missing entries:
- * a new Op value with no designated initialiser gets a NULL slot and will
+ * a new Op value with no designated initializer gets a NULL slot and will
  * crash at runtime in apply(). The assert() in apply() provides the runtime guard. */
 _Static_assert(sizeof(op_fn) / sizeof(op_fn[0]) == OP_COUNT,
                "op_fn table size must match OP_COUNT");
@@ -194,7 +194,7 @@ static const char *event_name[EVT_COUNT] = {
 /*
  * Transition table: transitions[state][event] = next state.
  * STATE_COUNT is used as the "no valid transition" sentinel so that
- * zero-initialised (undefined) slots don't accidentally map to a
+ * zero-initialized (undefined) slots don't accidentally map to a
  * real state.  Every valid transition is listed explicitly.
  */
 #define NO_TRANS STATE_COUNT
@@ -257,19 +257,19 @@ int sm_step(ConnState *state, ConnEvent evt) {
 int main(void) {
 
     /* --- Pattern 1: X-macros --- */
-    printf("=== X-macro: Colour tables ===\n");
-    printf("COLOUR_COUNT = %d\n", COLOUR_COUNT);
-    for (Colour c = 0; c < COLOUR_COUNT; c++) {
-        printf("  [%d] %-6s  #%06X\n", c, colour_name[c], colour_hex[c]);
+    printf("=== X-macro: Color tables ===\n");
+    printf("COLOR_COUNT = %d\n", COLOR_COUNT);
+    for (Color c = 0; c < COLOR_COUNT; c++) {
+        printf("  [%d] %-6s  #%06X\n", c, color_name[c], color_hex[c]);
     }
 
-    Colour found = colour_from_name("blue");
-    printf("colour_from_name(\"blue\") = %d (%s)\n",
-           found, found < COLOUR_COUNT ? colour_name[found] : "not found");
+    Color found = color_from_name("blue");
+    printf("color_from_name(\"blue\") = %d (%s)\n",
+           found, found < COLOR_COUNT ? color_name[found] : "not found");
 
-    Colour missing = colour_from_name("purple");
-    printf("colour_from_name(\"purple\") = %s\n",
-           missing == COLOUR_COUNT ? "not found" : colour_name[missing]);
+    Color missing = color_from_name("purple");
+    printf("color_from_name(\"purple\") = %s\n",
+           missing == COLOR_COUNT ? "not found" : color_name[missing]);
 
     /* --- Pattern 2: Sentinel --- */
     printf("\n=== Sentinel: Direction ===\n");

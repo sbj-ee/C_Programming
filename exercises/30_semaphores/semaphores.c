@@ -6,7 +6,7 @@
  *   post (V): increment; wake a waiter if one exists
  *
  * Unlike a mutex, a semaphore can be posted by a different thread than
- * the one that waited — making it ideal for signalling and resource counting.
+ * the one that waited — making it ideal for signaling and resource counting.
  *
  * Build: make   (links -pthread -lrt on some systems)
  * Run:   ./semaphores
@@ -41,7 +41,7 @@ static void section1_concepts(void) {
     puts("  Semaphore vs Mutex:");
     puts("    Mutex: binary (locked/unlocked); owner must unlock it");
     puts("    Semaphore: counting; any thread/process can post it");
-    puts("    Use semaphores for signalling; use mutexes for mutual exclusion\n");
+    puts("    Use semaphores for signaling; use mutexes for mutual exclusion\n");
 }
 
 /* ── 2. Unnamed semaphore basics ─────────────────────────────────────────── */

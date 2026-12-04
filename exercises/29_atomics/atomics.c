@@ -60,7 +60,7 @@ static void section1_types(void) {
 #define ITERS     500000
 
 /* INTENTIONAL DATA RACE (demo only): g_unsafe is neither atomic nor
- * locked, so the concurrent ++ below is undefined behaviour in C11.
+ * locked, so the concurrent ++ below is undefined behavior in C11.
  * ThreadSanitizer will (and should) report it. */
 static long              g_unsafe  = 0;   /* NOT volatile, NOT atomic — demonstrates data race */
 static atomic_long       g_safe    = 0;
@@ -84,7 +84,7 @@ static void section2_counter(void) {
 
     pthread_t tids[NTHREADS];
 
-    /* Unsafe: data race — result is undefined behaviour */
+    /* Unsafe: data race — result is undefined behavior */
     g_unsafe = 0;
     for (int i = 0; i < NTHREADS; i++)
         pthread_create(&tids[i], NULL, unsafe_worker, NULL);

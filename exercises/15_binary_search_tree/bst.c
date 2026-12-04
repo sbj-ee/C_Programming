@@ -40,7 +40,7 @@ void bst_postorder(Node *root);   /* left → right → node  → useful for fre
 int  bst_height(Node *root);
 int  bst_count(Node *root);
 
-/* --- Visualisation --- */
+/* --- Visualization --- */
 void bst_print(Node *root, int depth);
 
 /* ------------------------------------------------------------------ */
@@ -58,7 +58,7 @@ int main(void) {
         printf("inserted %d\n", values[i]);
     }
 
-    /* --- Visualise the tree --- */
+    /* --- Visualize the tree --- */
     printf("\n=== Tree structure ===\n");
     bst_print(root, 0);
 

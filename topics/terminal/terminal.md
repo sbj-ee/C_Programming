@@ -98,7 +98,7 @@ t.c_cc[VTIME] = 0;
 
 ### VMIN / VTIME combinations
 
-| VMIN | VTIME | Behaviour |
+| VMIN | VTIME | Behavior |
 |------|-------|-----------|
 | > 0 | 0 | Block until VMIN bytes arrive |
 | > 0 | > 0 | Block until VMIN bytes arrive, timer starts after first byte |
@@ -166,20 +166,20 @@ printf(ESC "4m");     /* underline       */
 printf(ESC "2m");     /* dim             */
 printf(ESC "7m");     /* reverse video   */
 
-/* 8 foreground colours (30-37) */
+/* 8 foreground colors (30-37) */
 printf(ESC "31m");    /* red             */
 printf(ESC "32m");    /* green           */
 printf(ESC "33m");    /* yellow          */
 printf(ESC "34m");    /* blue            */
 
-/* 8 background colours (40-47) */
+/* 8 background colors (40-47) */
 printf(ESC "41m");    /* red bg          */
 
-/* 256-colour mode */
-printf(ESC "38;5;%dm", n);    /* fg colour n (0-255) */
-printf(ESC "48;5;%dm", n);    /* bg colour n (0-255) */
+/* 256-color mode */
+printf(ESC "38;5;%dm", n);    /* fg color n (0-255) */
+printf(ESC "48;5;%dm", n);    /* bg color n (0-255) */
 
-/* True colour (24-bit) */
+/* True color (24-bit) */
 printf(ESC "38;2;%d;%d;%dm", r, g, b);   /* fg */
 printf(ESC "48;2;%d;%d;%dm", r, g, b);   /* bg */
 ```

@@ -110,7 +110,7 @@ static void section_basics(void) {
 #define ITERS    500000L
 
 /* INTENTIONAL DATA RACE (demo only).  Unsynchronised g_unsafe++ from
- * several threads is undefined behaviour in C11 (5.1.2.4p25).  It is
+ * several threads is undefined behavior in C11 (5.1.2.4p25).  It is
  * kept here on purpose to show lost updates; ThreadSanitizer will (and
  * should) report it.  Never write real code like this. */
 static volatile long g_unsafe = 0;
@@ -145,8 +145,8 @@ static void section_race(void) {
  * A mutex allows only one thread to hold it at a time.
  * Every access to shared state is guarded by lock/unlock.
  *
- * PTHREAD_MUTEX_INITIALIZER — static initialisation (no destroy needed)
- * pthread_mutex_init / pthread_mutex_destroy — dynamic initialisation
+ * PTHREAD_MUTEX_INITIALIZER — static initialization (no destroy needed)
+ * pthread_mutex_init / pthread_mutex_destroy — dynamic initialization
  *
  * Invariant: always unlock on every exit path (including errors).
  * A thread that holds a mutex and exits without unlocking
@@ -189,11 +189,11 @@ static void section_mutex(void) {
  *
  * pthread_cond_wait(cond, mutex)
  *   1. Atomically releases mutex and blocks
- *   2. When signalled, reacquires mutex before returning
+ *   2. When signaled, reacquires mutex before returning
  *
  * CRITICAL: always recheck the condition in a while loop, not
  * an if.  Spurious wakeups are allowed by POSIX — a thread can
- * wake up without being signalled.
+ * wake up without being signaled.
  *
  *   while (condition_not_met)       // ← while, not if
  *       pthread_cond_wait(&cond, &mu);

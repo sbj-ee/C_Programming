@@ -25,7 +25,7 @@ atomic_uintptr_t  /* _Atomic uintptr_t  */
 ## Basic operations
 
 ```c
-atomic_int v = 0;   /* zero-initialise */
+atomic_int v = 0;   /* zero-initialize */
 
 /* Store / load */
 atomic_store(&v, 42);
@@ -112,7 +112,7 @@ atomic_fetch_add_explicit(&counter, 1, memory_order_relaxed);
 `atomic_flag` is the only type the standard guarantees is always lock-free.
 
 ```c
-atomic_flag lock = ATOMIC_FLAG_INIT;   /* must use this initialiser */
+atomic_flag lock = ATOMIC_FLAG_INIT;   /* must use this initializer */
 
 /* test_and_set: atomically sets flag, returns OLD value */
 while (atomic_flag_test_and_set_explicit(&lock, memory_order_acquire))

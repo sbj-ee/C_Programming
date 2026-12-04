@@ -73,7 +73,7 @@ static void section_table(void) {
  *
  * Limitation: the standard does not specify whether the
  * handler is reset to SIG_DFL after firing.  Use sigaction()
- * for reliable behaviour.
+ * for reliable behavior.
  * ────────────────────────────────────────────────────────── */
 
 static void simple_handler(int sig) {
@@ -305,11 +305,11 @@ static void section_alarm(void) {
     else
         printf("  Operation timed out!\n");
 
-    /* Demonstrate cancelling an alarm */
-    printf("  Setting alarm for 10s then cancelling it...\n");
+    /* Demonstrate canceling an alarm */
+    printf("  Setting alarm for 10s then canceling it...\n");
     alarm(10);
     unsigned remaining = alarm(0);   /* cancel; returns seconds remaining */
-    printf("  Cancelled alarm with ~%u second(s) remaining\n", remaining);
+    printf("  Canceled alarm with ~%u second(s) remaining\n", remaining);
 
     signal(SIGALRM, SIG_DFL);
     printf("\n");

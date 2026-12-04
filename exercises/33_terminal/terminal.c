@@ -30,7 +30,7 @@
 #define ANSI_DIM        ESC "2m"
 #define ANSI_UNDERLINE  ESC "4m"
 
-/* Foreground colours (30-37) */
+/* Foreground colors (30-37) */
 #define ANSI_BLACK      ESC "30m"
 #define ANSI_RED        ESC "31m"
 #define ANSI_GREEN      ESC "32m"
@@ -40,7 +40,7 @@
 #define ANSI_CYAN       ESC "36m"
 #define ANSI_WHITE      ESC "37m"
 
-/* Background colours (40-47) */
+/* Background colors (40-47) */
 #define ANSI_BG_RED     ESC "41m"
 #define ANSI_BG_GREEN   ESC "42m"
 #define ANSI_BG_BLUE    ESC "44m"
@@ -207,10 +207,10 @@ static void section4_ansi(void) {
 
     if (!isatty(STDOUT_FILENO)) {
         puts("  stdout is not a tty — escape codes would appear as literal bytes.");
-        puts("  Run ./terminal directly in a terminal to see colours.\n");
+        puts("  Run ./terminal directly in a terminal to see colors.\n");
     }
 
-    /* Colours */
+    /* Colors */
     printf("  Foreground: "
            ANSI_RED    "red "    ANSI_RESET
            ANSI_GREEN  "green "  ANSI_RESET
@@ -232,14 +232,14 @@ static void section4_ansi(void) {
            ANSI_UNDERLINE "underline " ANSI_RESET
            "\n\n");
 
-    /* 256-colour mode */
-    printf("  256-colour gradient: ");
+    /* 256-color mode */
+    printf("  256-color gradient: ");
     for (int i = 0; i < 24; i++)
         printf("\x1b[48;5;%dm  ", 232 + i);
     printf(ANSI_RESET "\n\n");
 
     puts("  Common escape sequences:");
-    puts("    \\x1b[<n>m        — set attribute/colour (SGR)");
+    puts("    \\x1b[<n>m        — set attribute/color (SGR)");
     puts("    \\x1b[<r>;<c>H   — move cursor to row r, col c");
     puts("    \\x1b[<n>A/B/C/D — move cursor up/down/right/left");
     puts("    \\x1b[2J         — clear screen");

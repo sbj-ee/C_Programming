@@ -42,7 +42,7 @@ signal(SIGINT, SIG_DFL);   /* restore default action */
 signal(SIGINT, SIG_IGN);   /* ignore the signal */
 ```
 
-`signal()` is simple but has unspecified behaviour on some platforms.
+`signal()` is simple but has unspecified behavior on some platforms.
 Prefer `sigaction()` for production code.
 
 ## sigaction() — reliable handler registration
@@ -158,7 +158,7 @@ raise(SIGUSR1);        /* send to self */
 
 A signal handler can interrupt the program at any point — including inside
 `malloc` or `printf`. Calling non-async-signal-safe functions from a
-handler causes undefined behaviour.
+handler causes undefined behavior.
 
 **Safe in handlers:** `write`, `read`, `_exit`, `kill`, `signal`,
 `sigaction`, `alarm`, arithmetic on `sig_atomic_t`.

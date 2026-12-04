@@ -22,7 +22,7 @@
 #define GREETING    "Hello"
 
 /* ================================================================
-   FUNCTION-LIKE MACROS — parameterised substitution
+   FUNCTION-LIKE MACROS — parameterized substitution
    Always parenthesise every parameter and the whole expression.
    Parentheses do NOT fix double evaluation: SQ(i++) expands to
    ((i++) * (i++)), which modifies i twice without sequencing (UB), and

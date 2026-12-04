@@ -5,7 +5,9 @@
 These exercises are written for **Linux** with **GCC** and target the **C11 standard**.
 
 > **Platform note:** exercises 01–22 and 34 are ISO C11 and build on Linux,
-> macOS, and Windows compilers. Exercises 23–33 use POSIX (and some Linux/GNU)
+> macOS, and Windows compilers. Exercise 35 is ISO C11 plus POSIX file I/O
+> and `isatty` (the host emulator and `pseeview`) and builds on Linux and
+> macOS. Exercises 23–33 use POSIX (and some Linux/GNU)
 > APIs such as `fork`, `pthread`, `mmap`, `epoll`, and `termios`: use Linux
 > (or macOS for most of them — `epoll` and unnamed `sem_init` are Linux-only).
 > On Windows, run them under **WSL**; native MSVC/MinGW builds are not supported.
@@ -61,8 +63,9 @@ make clean
 Every exercise directory has its own `Makefile`; the root Makefile discovers
 and delegates to all of them. Most are simple single-source builds; exercises
 19 (multi-file), 24 (threads, `-pthread`), 29 (atomics, `-pthread`), 30
-(semaphores, `-pthread`), and 31 (dynamic loading, `-fPIC -shared` for the
-plugin, `-ldl` for the loader) require special flags or multiple sources.
+(semaphores, `-pthread`), 31 (dynamic loading, `-fPIC -shared` for the
+plugin, `-ldl` for the loader), and 35 (serial EEPROM emulator, multiple
+sources plus `pseeview`) require special flags or multiple sources.
 
 ### GDB quick reference
 
@@ -85,7 +88,7 @@ valgrind --leak-check=full ./myprog
 
 Valgrind wraps every memory operation and reports:
 - **Invalid reads/writes** — accessing memory out of bounds or after `free`
-- **Uninitialised values** — using a variable before assigning it
+- **Uninitialized values** — using a variable before assigning it
 - **Memory leaks** — heap blocks not freed before exit
 - **Double frees** — calling `free` on the same pointer twice
 
@@ -93,7 +96,7 @@ Valgrind wraps every memory operation and reports:
 
 ## How the Exercises Are Structured
 
-The 34 exercises form five progressive tiers. Each one introduces new concepts
+The 35 exercises form six progressive tiers. Each one introduces new concepts
 and builds on the ones before it.
 
 ### Tier 1 — Language Fundamentals (01–09)
@@ -135,7 +138,7 @@ shortcuts — so you understand what is happening at every pointer dereference.
 
 ### Tier 3 — Program Structure (19–22)
 
-Move from single-file programs to real-world C organisation patterns.
+Move from single-file programs to real-world C organization patterns.
 
 | Exercise | Topic | What changes from the previous |
 |----------|-------|-------------------------------|
@@ -186,6 +189,23 @@ regex API). Exercises 29 and 30 link with `-pthread`.
 
 ---
 
+### Tier 6 — Embedded Persistence (35)
+
+Store a C struct in a serial EEPROM so the record survives a power cut
+mid-write.  This tier is ISO C11 plus POSIX file I/O (`open`-style
+stdio, `isatty` in `pseeview`) and does not require Linux-only APIs.
+
+| Exercise | Topic | What changes from the previous |
+|----------|-------|-------------------------------|
+| 35 | Serial EEPROM Config | Fixed-width config structs, explicit little-endian serialization, CRC-32, 24LC256 page wrap and ACK poll, A/B slots, `pseeview` |
+
+A host-side emulator (`pseeprom`) stands in for a 24LC256 so the same
+`eeprom_read` / `eeprom_write` and `config_load` / `config_save` code
+can be built and tested on Linux.  The topic write-up is
+`topics/seeprom/seeprom.md`.
+
+---
+
 ## What Makes C Different
 
 Understanding these three things separates C from higher-level languages.
@@ -219,14 +239,14 @@ int  y  = *p;    // dereference: read the value at that address
 Exercise 06 covers pointers. Exercise 08 covers heap pointers. Exercise 21
 covers type-erased (`void *`) pointers.
 
-### Undefined behaviour
+### Undefined behavior
 
-C allows the compiler to assume you never trigger undefined behaviour (UB).
+C allows the compiler to assume you never trigger undefined behavior (UB).
 If you do, the compiler may generate any code it likes — the program may crash,
 produce wrong answers, or appear to work. Common sources:
 
 - Accessing memory out of bounds
-- Reading an uninitialised variable
+- Reading an uninitialized variable
 - Signed integer overflow
 - Data races (two threads, one write, no synchronisation)
 - Dereferencing a NULL or freed pointer

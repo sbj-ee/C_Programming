@@ -81,7 +81,7 @@ unsigned char b = 0xFF;
 
 // For type-safe character classification (<ctype.h>):
 isdigit(c)   isalpha(c)   isspace(c)   toupper(c)   tolower(c)
-// Pass (unsigned char)c or cast — undefined behaviour (UB: the standard
+// Pass (unsigned char)c or cast — undefined behavior (UB: the standard
 // imposes no requirement; the program may crash or produce wrong results)
 // on negative chars
 ```
@@ -159,7 +159,7 @@ short  s   = (short)big;  // wrap-around — compile with -Wconversion to catch
 // Type punning — use memcpy, not casts
 float f = 1.0f;
 uint32_t bits;
-memcpy(&bits, &f, 4);     // portable; avoids strict-aliasing UB (Undefined Behaviour)
+memcpy(&bits, &f, 4);     // portable; avoids strict-aliasing UB (Undefined Behavior)
 ```
 
 ## Common sizes (64-bit Linux/macOS, LP64; on 64-bit Windows `long` is 4 bytes)

@@ -94,7 +94,7 @@ Define every enum member once in a list macro; derive parallel tables
 from it automatically:
 
 ```c
-#define COLOUR_LIST \
+#define COLOR_LIST \
     X(RED,   "red",   0xFF0000) \
     X(GREEN, "green", 0x00FF00) \
     X(BLUE,  "blue",  0x0000FF)
@@ -102,27 +102,27 @@ from it automatically:
 /* Generate enum */
 typedef enum {
 #define X(id, name, hex) id,
-    COLOUR_LIST
+    COLOR_LIST
 #undef X
-    COLOUR_COUNT
-} Colour;
+    COLOR_COUNT
+} Color;
 
 /* Generate name table */
-static const char *colour_name[COLOUR_COUNT] = {
+static const char *color_name[COLOR_COUNT] = {
 #define X(id, name, hex) [id] = name,
-    COLOUR_LIST
+    COLOR_LIST
 #undef X
 };
 
 /* Generate hex table */
-static const unsigned colour_hex[COLOUR_COUNT] = {
+static const unsigned color_hex[COLOR_COUNT] = {
 #define X(id, name, hex) [id] = hex,
-    COLOUR_LIST
+    COLOR_LIST
 #undef X
 };
 ```
 
-Adding a new colour requires changing one line in `COLOUR_LIST` — all
+Adding a new color requires changing one line in `COLOR_LIST` — all
 tables update automatically.
 
 ## Enum as array index (dispatch table)
