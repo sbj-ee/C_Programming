@@ -5,7 +5,9 @@
 These exercises are written for **Linux** with **GCC** and target the **C11 standard**.
 
 > **Platform note:** exercises 01–22 and 34 are ISO C11 and build on Linux,
-> macOS, and Windows compilers. Exercises 23–33 use POSIX (and some Linux/GNU)
+> macOS, and Windows compilers. Exercise 35 is ISO C11 plus POSIX file I/O
+> and `isatty` (the host emulator and `pseeview`) and builds on Linux and
+> macOS. Exercises 23–33 use POSIX (and some Linux/GNU)
 > APIs such as `fork`, `pthread`, `mmap`, `epoll`, and `termios`: use Linux
 > (or macOS for most of them — `epoll` and unnamed `sem_init` are Linux-only).
 > On Windows, run them under **WSL**; native MSVC/MinGW builds are not supported.
@@ -61,8 +63,9 @@ make clean
 Every exercise directory has its own `Makefile`; the root Makefile discovers
 and delegates to all of them. Most are simple single-source builds; exercises
 19 (multi-file), 24 (threads, `-pthread`), 29 (atomics, `-pthread`), 30
-(semaphores, `-pthread`), and 31 (dynamic loading, `-fPIC -shared` for the
-plugin, `-ldl` for the loader) require special flags or multiple sources.
+(semaphores, `-pthread`), 31 (dynamic loading, `-fPIC -shared` for the
+plugin, `-ldl` for the loader), and 35 (serial EEPROM emulator, multiple
+sources plus `pseeview`) require special flags or multiple sources.
 
 ### GDB quick reference
 
@@ -93,7 +96,7 @@ Valgrind wraps every memory operation and reports:
 
 ## How the Exercises Are Structured
 
-The 34 exercises form five progressive tiers. Each one introduces new concepts
+The 35 exercises form six progressive tiers. Each one introduces new concepts
 and builds on the ones before it.
 
 ### Tier 1 — Language Fundamentals (01–09)
@@ -183,6 +186,23 @@ System Interface), and `cfmakeraw` for raw terminal control. C11 atomics
 (`<stdatomic.h>`) used in exercise 29 are part of the ISO C11 standard and
 are portable. Exercise 32 uses `_POSIX_C_SOURCE 200809L` (standard POSIX
 regex API). Exercises 29 and 30 link with `-pthread`.
+
+---
+
+### Tier 6 — Embedded Persistence (35)
+
+Store a C struct in a serial EEPROM so the record survives a power cut
+mid-write.  This tier is ISO C11 plus POSIX file I/O (`open`-style
+stdio, `isatty` in `pseeview`) and does not require Linux-only APIs.
+
+| Exercise | Topic | What changes from the previous |
+|----------|-------|-------------------------------|
+| 35 | Serial EEPROM Config | Fixed-width config structs, explicit little-endian serialisation, CRC-32, 24LC256 page wrap and ACK poll, A/B slots, `pseeview` |
+
+A host-side emulator (`pseeprom`) stands in for a 24LC256 so the same
+`eeprom_read` / `eeprom_write` and `config_load` / `config_save` code
+can be built and tested on Linux.  The topic write-up is
+`topics/seeprom/seeprom.md`.
 
 ---
 

@@ -11,7 +11,7 @@ C_Programming/
 ├── Foreword.md      # Historical context: C, UNIX, and Linux
 ├── Introduction.md  # Dev environment, build tools, exercise progression
 ├── exercises/       # Progressive programs, each building on the last
-│   ├── 01_hello_world/ … 33_terminal/
+│   ├── 01_hello_world/ … 35_seeprom_config/
 └── topics/              # Markdown reference sheets by concept
     ├── types/               integer types, casts, sizeof, float pitfalls
     ├── pointers/            declaration, arithmetic, void*, function pointers
@@ -32,7 +32,8 @@ C_Programming/
     ├── dynamic_loading/     dlopen/dlsym, plugin pattern, visibility, ABI
     ├── enums/               X-macros, sentinel, dispatch tables, state machines
     ├── regex/               regcomp/regexec, ERE syntax, scan loop, patterns
-    └── terminal/            termios, raw mode, ANSI escapes, TIOCGWINSZ
+    ├── terminal/            termios, raw mode, ANSI escapes, TIOCGWINSZ
+    └── seeprom/             structs in serial EEPROM, CRC, A/B slots, pseeview
 ```
 
 ## Build
@@ -91,6 +92,7 @@ make clean
 | 32 | Regular Expressions | `regcomp`/`regexec`/`regfree`/`regerror`, ERE vs BRE, capture groups, `REG_ICASE`/`REG_NEWLINE`, scan loop, IPv4/date/ident patterns |
 | 33 | Terminal I/O | `termios`, canonical vs raw mode, `cfmakeraw`, `tcgetattr`/`tcsetattr`, `VMIN`/`VTIME`, ANSI escape codes, `TIOCGWINSZ`, restore-on-exit |
 | 34 | Enums in Depth | X-macros, sentinel/COUNT pattern, enum-indexed dispatch tables, state machines with transition tables, `_Static_assert` size checks |
+| 35 | Serial EEPROM Config | packed vs serialised structs, CRC-32, little-endian pack, 24LC256 page wrap, A/B slots, `pseeview` hexdump |
 
 ---
 
