@@ -312,7 +312,7 @@ int pseeprom_page_write(Pseeprom *ee, uint16_t addr, const void *src, size_t len
     memset(ee->latch, 0, sizeof ee->latch);
 
     /* More than 64 data bytes wrap the latch and overwrite earlier loads,
-     * matching the 24LC256 page-write buffer behaviour. */
+     * matching the 24LC256 page-write buffer behavior. */
     for (i = 0; i < len; i++) {
         uint16_t lo = (uint16_t)((off + i) % PSEEPROM_PAGE_SIZE);
         size_t k, found;

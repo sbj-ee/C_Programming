@@ -69,7 +69,7 @@ defaults when `version` or `length` is older.  Exercise 35 migrates a
 v1 payload (48 bytes) to v2 (52 bytes, `sample_ms` default 100) on
 load; the next save writes v2 into the other slot.
 
-## Serialise, do not `memcpy`
+## Serialize, do not `memcpy`
 
 Padding and host endianness must not become part of the image or the
 CRC.  ESP32 and RP2040 are little-endian, as is typical Linux, but a
@@ -127,7 +127,7 @@ On the microcontroller those `eeprom_*` functions call the I2C or SPI
 driver.  On the host they call the `pseeprom` emulator (32 KiB
 file-backed image, 64-byte pages, ACK poll, endurance counters, power-
 loss and bit-flip injection).  `pseeview` dumps the image in
-`hexdump -C` form, with page marks, collapsed `0xFF` runs, colour,
+`hexdump -C` form, with page marks, collapsed `0xFF` runs, color,
 `--diff`, and `--wear`.
 
 See exercise 35 for the implementation and the tests (`make test` in
@@ -142,7 +142,7 @@ See exercise 35 for the implementation and the tests (`make test` in
    `uint32_t *`.  `layout.c` in exercise 35 is a starting point.
 
 2. *CRC-16 swap.* Replace the CRC-32 with CRC-16-CCITT (poly `0x1021`,
-   typical init `0xFFFF`).  Document the parameterisation you chose,
+   typical init `0xFFFF`).  Document the parameterization you chose,
    update pack/unpack, and add a test vector.  Show with `pseeview`
    that the CRC field moved and shrank.
 

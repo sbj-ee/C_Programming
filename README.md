@@ -92,7 +92,7 @@ make clean
 | 32 | Regular Expressions | `regcomp`/`regexec`/`regfree`/`regerror`, ERE vs BRE, capture groups, `REG_ICASE`/`REG_NEWLINE`, scan loop, IPv4/date/ident patterns |
 | 33 | Terminal I/O | `termios`, canonical vs raw mode, `cfmakeraw`, `tcgetattr`/`tcsetattr`, `VMIN`/`VTIME`, ANSI escape codes, `TIOCGWINSZ`, restore-on-exit |
 | 34 | Enums in Depth | X-macros, sentinel/COUNT pattern, enum-indexed dispatch tables, state machines with transition tables, `_Static_assert` size checks |
-| 35 | Serial EEPROM Config | packed vs serialised structs, CRC-32, little-endian pack, 24LC256 page wrap, A/B slots, `pseeview` hexdump |
+| 35 | Serial EEPROM Config | packed vs serialized structs, CRC-32, little-endian pack, 24LC256 page wrap, A/B slots, `pseeview` hexdump |
 
 ---
 

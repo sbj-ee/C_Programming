@@ -197,7 +197,7 @@ stdio, `isatty` in `pseeview`) and does not require Linux-only APIs.
 
 | Exercise | Topic | What changes from the previous |
 |----------|-------|-------------------------------|
-| 35 | Serial EEPROM Config | Fixed-width config structs, explicit little-endian serialisation, CRC-32, 24LC256 page wrap and ACK poll, A/B slots, `pseeview` |
+| 35 | Serial EEPROM Config | Fixed-width config structs, explicit little-endian serialization, CRC-32, 24LC256 page wrap and ACK poll, A/B slots, `pseeview` |
 
 A host-side emulator (`pseeprom`) stands in for a 24LC256 so the same
 `eeprom_read` / `eeprom_write` and `config_load` / `config_save` code
